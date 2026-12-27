@@ -1,48 +1,30 @@
 # My Portfolio Website on AWS
 
-A personal portfolio website hosted on an Amazon EC2 server inside a VPC that I created. This is my first cloud project.
+A portfolio website on Amazon EC2 inside my own VPC, with a serverless visitor counter.
 
 ## Architecture
 
-Visitor → Internet → Internet Gateway → Public Subnet → EC2 (Nginx) → Portfolio page
+- Website: Visitor → Internet Gateway → Public Subnet → EC2 (Nginx)
+- Counter: Browser → API Gateway → Lambda → DynamoDB
 
-## What I used
+## Services used
 
-| Part | Detail |
+| Service | Detail |
 |---|---|
-| Region | ap-south-1 (Mumbai) |
-| VPC | saba-portfolio-vpc (10.0.0.0/16) |
-| Subnet | Public subnet in ap-south-1a |
-| Server | EC2 t3.micro, Amazon Linux 2023 |
-| Web server | Nginx |
-| Security group | HTTP (80) from anywhere, SSH (22) only from EC2 Instance Connect |
-
-## Steps
-
-1. Created a VPC with a public subnet, without a NAT gateway to avoid extra cost.
-2. Launched an EC2 instance in the public subnet with a public IP.
-3. Added security group rules for HTTP and SSH.
-4. Connected using EC2 Instance Connect.
-5. Installed and started Nginx:
-
-```bash
-sudo dnf install -y nginx
-sudo systemctl enable --now nginx
-```
-
-6. Replaced the default page at `/usr/share/nginx/html/index.html` with my portfolio.
+| VPC | 10.0.0.0/16 with a public subnet, ap-south-1 (Mumbai) |
+| EC2 | t3.micro, Amazon Linux 2023, Nginx |
+| Security group | HTTP (80) from anywhere, SSH (22) from EC2 Instance Connect only |
+| API Gateway | HTTP API, GET /visits |
+| Lambda | Python function (lambda_function.py) |
+| DynamoDB | Table visitor-count, partition key id |
 
 ## What I learned
 
-- How a VPC, subnet and security group work together
-- How to launch and connect to a Linux server
-- How to host a website with Nginx
-- How to control cloud costs by stopping unused resources
+- Building a network and hosting a website on a Linux server
+- Connecting an API, a serverless function and a database
+- Controlling cost by stopping unused resources
 
-## Screenshots
+## Future improvements
 
-_Add your website and EC2 instance screenshots here._
-
-## Next step
-
-Phase 2: add a serverless feature using Lambda, API Gateway and DynamoDB.
+- Give Lambda a least-privilege role (it currently uses a broad one)
+- Add HTTPS

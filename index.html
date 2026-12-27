@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saba Sayyed | Portfolio</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#e2e8f0;max-width:700px;margin:auto;padding:30px}
+h1,h2{color:#38bdf8}
+a{color:#fbbf24}
+</style>
+</head>
+<body>
+<h1>Saba Sayyed</h1>
+<p>BCA student from Pune, aspiring Cloud Engineer.</p>
+<h2>Skills</h2>
+<p>Java, Python, AWS (VPC, EC2, Lambda, API Gateway, DynamoDB), Networking, IoT, DBMS</p>
+<h2>Projects</h2>
+<ul>
+<li>This website: hosted with Nginx on AWS EC2 inside my own VPC, with a serverless visitor counter</li>
+<li>50+ Java and 35+ Python programs on GitHub</li>
+</ul>
+<h2>Connect</h2>
+<p><a href="https://github.com/saba70sayyyed-netizen">GitHub</a> | <a href="https://linkedin.com/in/saba-sayyed-944261425">LinkedIn</a></p>
+<p>Visitors: <span id="count">...</span></p>
+<script>fetch("YOUR_API_URL/visits").then(r=>r.json()).then(d=>document.getElementById("count").textContent=d.visits)</script>
+</body>
+</html>
